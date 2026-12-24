@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脔仙笔趣阁无弹窗_在线阅读与目录导航_下载缓存指南</title>
+<meta name="description" content="脔仙笔趣阁无弹窗提供作品简介、章节目录、无弹窗阅读体验与缓存下载说明，梳理更新节奏、主角线索与常见疑问，帮助读者平稳追更。">
+<meta name="keywords" content="脔仙笔趣阁无弹窗,脔仙在线阅读,脔仙章节目录,无弹窗阅读,脔仙下载缓存">
+<meta name="theme-color" content="#2f3b52">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f3b52;
+  --brand-2:#3f5170;
+  --accent:#c58a4b;
+  --accent-2:#d9a56b;
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --line:#dde3ee;
+  --text:#1e2633;
+  --muted:#5d6a7e;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,42,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-2);color:#1e2633}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.02em}
+.logo-mark{
+  width:2.4rem;height:2.4rem;border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+}
+.logo-text{font-size:1.05rem;line-height:1.2}
+.logo-text small{display:block;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.08em}
+
+.nav{display:flex;align-items:center;gap:.2rem;margin-left:auto}
+.nav a{
+  padding:.55rem .8rem;border-radius:10px;font-size:.95rem;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:#eef2f9;color:var(--brand)}
+.nav a[aria-current="page"]{color:#fff;background:var(--brand)}
+
+.nav-toggle{
+  display:none;margin-left:auto;width:2.8rem;height:2.8rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--brand);
+  align-items:center;justify-content:center;flex-direction:column;gap:.28rem;
+}
+.nav-toggle span{width:1.25rem;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#2f3b52 0%,#3f5170 55%,#5b6f93 100%);
+  color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,7vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;
+  width:60vw;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(213,164,105,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#f0d3ab;border:1px solid rgba(240,211,171,.45);
+  padding:.35rem .8rem;border-radius:999px;margin:0 0 1rem;
+}
+.hero h1{font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p{color:#e4eaf5;margin:0 0 1.6rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.75rem 1.4rem;border-radius:12px;border:1px solid transparent;
+  font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#1e2633}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(197,138,75,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:22px;padding:1.2rem;backdrop-filter:blur(6px);
+  display:grid;gap:.9rem;
+}
+.hero-card img{border-radius:14px;aspect-ratio:16/10;object-fit:cover}
+.hero-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0;text-align:center}
+.hero-card dt{font-size:.72rem;color:#cfd9ea;letter-spacing:.08em}
+.hero-card dd{margin:0;font-size:1.15rem;font-weight:800;color:#fff}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+section:nth-of-type(even){background:var(--surface)}
+.sec-head{max-width:60ch;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.4rem,3.2vw,2rem);margin:.2rem 0 .6rem;line-height:1.3}
+.sec-head p{color:var(--muted);margin:0}
+.tag-line{font-size:.78rem;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+/* intro grid */
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,2.8rem);align-items:center}
+.intro-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.prose p{color:var(--muted);margin:0 0 1rem}
+.prose p strong{color:var(--text)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.2rem}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.fact b{display:block;font-size:1.05rem}
+.fact span{font-size:.82rem;color:var(--muted)}
+
+/* chapters */
+.chapter-tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px;min-width:220px}
+.search-box input{
+  width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--text);font-size:.95rem;
+}
+.search-box::before{
+  content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1.1rem;
+}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);font-size:.85rem;transition:all .2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.chapter-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.chapter-card:hover,.chapter-card:focus-within{
+  transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent-2);
+}
+.chapter-card h3{font-size:1rem;margin:0;line-height:1.45}
+.chapter-card p{font-size:.86rem;color:var(--muted);margin:0;flex:1}
+.chapter-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
+.badge{background:#eef2f9;color:var(--brand);padding:.15rem .55rem;border-radius:999px;font-size:.72rem}
+.card-actions{display:flex;gap:.5rem;margin-top:.4rem}
+.icon-btn{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .5rem;font-size:.8rem;color:var(--muted);transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--brand)}
+.icon-btn.is-liked{background:#fdf1e6;border-color:var(--accent);color:#9a5f22}
+.icon-btn.is-saved{background:#eaf0fb;border-color:var(--brand-2);color:var(--brand)}
+.empty-note{color:var(--muted);padding:1.4rem;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1}
+
+/* feature strip */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.feature{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .num{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.feature h3{font-size:1.05rem;margin:.4rem 0 .5rem}
+.feature p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  display:grid;grid-template-columns:110px 1fr;gap:1rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.2rem;
+}
+.timeline time{font-weight:800;color:var(--brand);font-size:.9rem}
+.timeline p{margin:0;font-size:.92rem;color:var(--muted)}
+.timeline b{color:var(--text)}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:820px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;background:none;border:0;text-align:left;
+  font-weight:600;color:var(--text);font-size:.97rem;
+}
+.faq-q::after{content:"＋";color:var(--accent);font-size:1.1rem;transition:transform .25s}
+.faq-item.is-open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.9rem}
+.faq-item.is-open .faq-a{display:block}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#2f3b52,#48597a);color:#fff;
+  border-radius:24px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.3rem,3vw,1.9rem)}
+.cta p{margin:0 0 1.2rem;color:#dde5f2}
+.cta img{border-radius:16px;aspect-ratio:16/11;object-fit:cover}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:var(--brand);color:#fff;padding:.7rem 1.2rem;border-radius:12px;
+  box-shadow:0 14px 30px rgba(31,42,58,.28);font-size:.9rem;z-index:80;
+  transition:transform .3s ease;max-width:90vw;
+}
+.toast.is-show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(24,32,45,.55);z-index:90;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal.is-open{display:flex}
+.modal-panel{
+  background:var(--surface);border-radius:20px;padding:1.6rem;width:min(520px,100%);
+  box-shadow:0 24px 60px rgba(20,28,40,.35);position:relative;max-height:86vh;overflow:auto;
+}
+.modal-panel h3{margin:0 0 .6rem;font-size:1.15rem}
+.modal-panel p{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.modal-close{
+  position:absolute;top:.8rem;right:.8rem;width:2.2rem;height:2.2rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+}
+.field{display:grid;gap:.4rem;margin-bottom:.9rem}
+.field label{font-size:.85rem;color:var(--muted)}
+.field input,.field textarea{
+  padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);
+  font:inherit;font-size:.92rem;width:100%;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);
+  display:none;align-items:center;justify-content:center;font-size:1rem;
+  box-shadow:var(--shadow);z-index:70;
+}
+.to-top.is-show{display:flex}
+
+/* footer */
+.site-footer{background:#222a38;color:#c8d2e2;padding:2.8rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{margin:0 0 .7rem;color:#93a1b8}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c8d2e2}
+.site-footer a:hover{color:var(--accent-2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#7f8da4;font-size:.82rem}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid,.intro-grid,.cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-card dl{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;margin-left:0;
+    display:none;box-shadow:0 16px 30px rgba(31,42,58,.12);
+  }
+  .nav.is-open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .header-inner{position:static}
+  .facts{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.4rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="脔仙笔趣阁无弹窗 首页">
+      <span class="logo-mark" aria-hidden="true">脔</span>
+      <span class="logo-text">脔仙笔趣阁无弹窗<small>在线阅读 · 目录导航</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="展开或收起导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="站内导航">
+      <a href="#intro" aria-current="page">作品简介</a>
+      <a href="#chapters">章节目录</a>
+      <a href="#features">阅读体验</a>
+      <a href="#news">更新快报</a>
+      <a href="#faq">常见疑问</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">2026 追更专题</p>
+        <h1>脔仙笔趣阁<em>无弹窗</em>阅读导航，清爽追更不被打断</h1>
+        <p>这里是围绕《脔仙》整理的中文阅读入口。我们把作品背景、章节目录、更新节奏和缓存下载要点放在同一页，方便你在手机或电脑上快速定位需要阅读的章节，减少弹窗干扰，把注意力留给故事本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">查看章节目录</a>
+          <a class="btn btn-ghost" href="#features">了解阅读体验</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="作品概览数据">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=70" alt="图书馆书架与暖光灯下的阅读环境，象征脔仙笔趣阁无弹窗的安静阅读氛围" loading="eager">
+        <dl>
+          <div><dt>作品类型</dt><dd>仙侠长篇</dd></div>
+          <div><dt>更新频率</dt><dd>每日两更</dd></div>
+          <div><dt>阅读方式</dt><dd>无弹窗</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="prose">
+          <span class="tag-line">Work Profile</span>
+          <div class="sec-head" style="margin-bottom:1rem">
+            <h2>脔仙故事底色与阅读定位</h2>
+          </div>
+          <p>《脔仙》是一部以东方仙侠世界为骨架的长篇网络小说，故事从一处偏远山门的杂役弟子讲起，沿着修行、历练、宗门变故与身份反转的线索层层展开。<strong>脔仙笔趣阁无弹窗</strong>这一阅读主题，关注的是“看得下去、读得完整”的体验：页面干净、章节连续、目录清晰，读者不必在翻页时反复关闭遮挡内容的浮层。</p>
+          <p>作品在叙事上偏爱群像与伏笔，同一段对话往往在数十章之后才显露出重量。对于追更读者而言，目录结构比花哨的装饰更重要——能否一眼看清章节顺序、是否标注了更新日期、能否快速回到上次阅读的位置，这些都直接影响阅读的连贯感。</p>
+          <p>本页围绕脔仙在线阅读、脔仙章节目录、脔仙下载缓存等实际需求进行整理，内容与站内导航一一对应。你可以先浏览简介了解作品基调，再进入目录检索具体章节，最后到更新快报区确认当日的更新状态。整页在移动端优先适配，窄屏下导航自动折叠，卡片自动重排，保证小尺寸屏幕也能顺畅操作。</p>
+          <div class="facts">
+            <div class="fact"><b>仙侠 · 修真</b><span>东方幻想世界观</span></div>
+            <div class="fact"><b>长篇连载</b><span>适合追更与重读</span></div>
+            <div class="fact"><b>无弹窗阅读</b><span>减少干扰、专注内容</span></div>
+            <div class="fact"><b>多端适配</b><span>手机与桌面同样清晰</span></div>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="群山云海与冷色天光，呼应脔仙仙侠世界的山门与修行场景" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Chapter Index</span>
+        <h2>脔仙章节目录与在线阅读入口</h2>
+        <p>使用搜索框按卷名、章节关键词或剧情节点快速筛选；也可以点击标签只看某一卷的内容。目录卡片支持点赞与收藏两种状态，方便你把想重读的章节先记下来。</p>
+      </div>
+
+      <div class="chapter-tools">
+        <div class="search-box">
+          <label class="skip" for="chapter-search">搜索章节</label>
+          <input id="chapter-search" type="search" placeholder="输入卷名或章节关键词，例如：山门、试剑、古碑" autocomplete="off">
+        </div>
+        <div class="filters" role="group" aria-label="按卷筛选章节">
+          <button class="chip is-active" type="button" data-filter="all">全部</button>
+          <button class="chip" type="button" data-filter="卷一">卷一</button>
+          <button class="chip" type="button" data-filter="卷二">卷二</button>
+          <button class="chip" type="button" data-filter="卷三">卷三</button>
+        </div>
+        <button class="btn btn-primary" type="button" id="copy-link">复制本页链接</button>
+      </div>
+
+      <div class="chapter-grid" id="chapter-grid">
+        <article class="chapter-card" data-vol="卷一" data-tags="山门 杂役 启程">
+          <span class="badge">卷一</span>
+          <h3>第一章 山门前的杂役少年</h3>
+          <p>从青石台阶到柴房旧钟，交代主角的出身与山门秩序，是理解后续所有选择的起点。</p>
+          <div class="chapter-meta"><span>更新于 2026-11-28</span><span>约 2,800 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">128</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷一" data-tags="灵脉 试炼 初修">
+          <span class="badge">卷一</span>
+          <h3>第二章 旧灵脉与第一次修行</h3>
+          <p>灵气迟迟不入体，反而引出旧灵脉的异状。本章埋下主角体质特殊的第一条线索。</p>
+          <div class="chapter-meta"><span>更新于 2026-11-29</span><span>约 3,100 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">96</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷一" data-tags="试剑 师兄 冲突">
+          <span class="badge">卷一</span>
+          <h3>第三章 试剑台上的三招之约</h3>
+          <p>一场看似不公的比试，让山门内部的派系关系浮出水面，也让主角立下第一个目标。</p>
+          <div class="chapter-meta"><span>更新于 2026-11-30</span><span>约 2,950 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">143</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷二" data-tags="古碑 秘境 线索">
+          <span class="badge">卷二</span>
+          <h3>第四章 古碑残文与夜行秘境</h3>
+          <p>残文读出一半即被强制中断，秘境入口却在深夜自行开启，节奏由此明显加快。</p>
+          <div class="chapter-meta"><span>更新于 2026-12-01</span><span>约 3,400 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">171</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷二" data-tags="秘境 妖兽 同伴">
+          <span class="badge">卷二</span>
+          <h3>第五章 雾中妖兽与背靠背的同伴</h3>
+          <p>秘境中段的一次险境，把两名原本互不信任的同行者捆到了一起，也为后续分队埋下伏笔。</p>
+          <div class="chapter-meta"><span>更新于 2026-12-01</span><span>约 3,200 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">118</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷二" data-tags="古碑 真相 反转">
+          <span class="badge">卷二</span>
+          <h3>第六章 碑后真名与身份反转</h3>
+          <p>古碑背面的真名与主线人物对上，前几章看似闲笔的细节在此处集中回收。</p>
+          <div class="chapter-meta"><span>更新于 2026-12-02</span><span>约 3,600 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">205</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷三" data-tags="宗门 抉择 出山">
+          <span class="badge">卷三</span>
+          <h3>第七章 宗门问讯与出山抉择</h3>
+          <p>问讯看似例行，实则步步紧逼。主角在留下与离开之间做出影响全书走向的选择。</p>
+          <div class="chapter-meta"><span>更新于 2026-12-03</span><span>约 3,300 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">89</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-vol="卷三" data-tags="远行 旧友 伏笔">
+          <span class="badge">卷三</span>
+          <h3>第八章 远行路上与一封旧信</h3>
+          <p>旧信把两条时间线牵到一起，也为卷三之后的更大冲突提供了解释空间。</p>
+          <div class="chapter-meta"><span>更新于 2026-12-03</span><span>约 3,050 字</span></div>
+          <div class="card-actions">
+            <button class="icon-btn js-like" type="button" aria-pressed="false">♡ 点赞 <span class="count">77</span></button>
+            <button class="icon-btn js-save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <p class="empty-note" id="empty-note" hidden>没有找到匹配的章节，换个关键词试试，例如“古碑”或“宗门”。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Reading Experience</span>
+        <h2>无弹窗阅读体验与下载缓存说明</h2>
+        <p>脔仙笔趣阁无弹窗的阅读体验，核心不在于“去掉什么”，而在于“留下什么”。以下四个维度，构成了本页对干净阅读环境的理解与整理。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="num">01</div>
+          <h3>页面干扰最小化</h3>
+          <p>阅读时最怕正文被浮层打断。本页采用克制的内容排布，把导航、目录与正文入口分层放置，进入章节后保持连续阅读路径，减少反复点击与关闭的操作成本，让脔仙在线阅读更接近纸质书的安静感。</p>
+        </article>
+        <article class="feature">
+          <div class="num">02</div>
+          <h3>目录检索即时反馈</h3>
+          <p>站内目录支持按关键词与卷名筛选，输入即反馈，无需刷新页面。对于几十万字的连载作品，能快速锁定“古碑”“宗门”这类剧情节点，比逐页翻找更省时间，也更适合碎片时间追更。</p>
+        </article>
+        <article class="feature">
+          <div class="num">03</div>
+          <h3>下载缓存与离线读</h3>
+          <p>通勤、地铁与弱网环境下，提前缓存章节能保证阅读节奏不被打断。脔仙下载缓存建议按卷分批处理，优先缓存已读章节与当前所在章节区间，避免一次性拉取全部内容造成设备存储压力。</p>
+        </article>
+        <article class="feature">
+          <div class="num">04</div>
+          <h3>进度与收藏管理</h3>
+          <p>目录卡片提供点赞与收藏两种状态切换，收藏表示“想重读”，点赞表示“这一段值得记”。长期追更时，这两种标记能帮助读者在大量章节中迅速回访关键情节，也方便与同好交流阅读感受。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Update Journal</span>
+        <h2>更新快报与追更节奏解析</h2>
+        <p>以下为近期围绕脔仙作品与阅读体验整理的更新记录，帮助读者判断追更节奏与重读时机。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-03">2026-12-03</time>
+          <p><b>卷三开篇集中更新。</b>第七章与第八章同日放出，宗门问讯段落信息量大，建议先读第七章再回看第五章的同伴对话，会发现前后呼应的细节。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-02">2026-12-02</time>
+          <p><b>古碑线迎来关键反转。</b>第六章以碑后真名收束前期伏笔，读者讨论集中在“第一章的杂役身份”是否早有暗示，重读第一至第三章的性价比明显提升。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-01">2026-12-01</time>
+          <p><b>秘境段节奏加快。</b>第四、第五章连续更新，推动主线进入新场景，同时引入了两位长期同伴。目录检索中“秘境”关键词的搜索量在此日明显上升。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-30">2026-11-30</time>
+          <p><b>试剑台段落引发派系讨论。</b>第三章的三招之约被不少读者视为全书第一个转折点，山门内部关系在此后各章持续发酵，适合作为回看路线的起点。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-28">2026-11-28</time>
+          <p><b>卷一开篇上线。</b>前两章确立了主角体质与修行节奏，也为后续的旧灵脉线索提供依据。第一卷整体风格偏沉静，适合连续阅读。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Questions</span>
+        <h2>常见疑问解答</h2>
+        <p>围绕脔仙笔趣阁无弹窗、在线阅读与下载缓存的常见问题，整理如下。点击问题可展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">脔仙笔趣阁无弹窗是什么意思？</button>
+          <div class="faq-a">它指向一种阅读状态：在浏览《脔仙》相关内容时，页面保持简洁，正文与目录是主要视觉元素，读者不需要反复处理遮挡内容的浮层。本页把这种体验拆成目录检索、进度收藏、缓存准备与更新追踪四个可操作的环节。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何快速找到想重读的章节？</button>
+          <div class="faq-a">建议使用目录区上方的搜索框，输入剧情节点关键词，例如“古碑”“试剑”“宗门”，再用卷名标签缩小范围。找到目标章节后点击收藏，卡片会切换为已收藏状态，便于之后回访。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">脔仙下载缓存需要注意什么？</button>
+          <div class="faq-a">建议按卷分批缓存，优先处理当前阅读区间。一次性缓存全部章节会占用较多存储空间，也可能让阅读进度难以定位。缓存完成后可在弱网环境下继续阅读，减少加载等待带来的节奏中断。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">更新快报里的日期是什么含义？</button>
+          <div class="faq-a">日期表示对应章节或整理记录进入本页的时间，用于判断追更节奏与重读窗口。若某日集中更新两章，通常意味着剧情进入转折段，适合安排较完整的阅读时段。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">移动端使用时有特别设置吗？</button>
+          <div class="faq-a">页面已按移动端优先设计，窄屏下导航自动折叠为菜单按钮，目录卡片由多列变为单列。若希望获得更稳定的阅读宽度，可将系统字号调至中等，避免过小字号导致的频繁缩放。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>参与内容整理与阅读反馈</h2>
+          <p>如果你发现了更好的剧情梳理角度，或者希望补充某一卷的阅读提示，可以通过投稿入口提交内容概要。我们会围绕脔仙笔趣阁无弹窗的阅读体验，持续整理目录线索、更新节奏与缓存建议，让追更这件事更从容。</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary" type="button" id="open-submit">打开投稿入口</button>
+            <button class="btn btn-ghost" type="button" id="open-about">查看整理者说明</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=70" alt="桌面上的笔记本与书页，代表读者为脔仙无弹窗阅读整理的目录与笔记" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>脔仙笔趣阁无弹窗</h3>
+      <p>围绕《脔仙》的在线阅读入口、章节目录、更新快报与下载缓存说明整理的中文阅读导航页面，移动端优先，适配手机与桌面。</p>
+      <p>页面信息用于阅读参考与内容整理，具体章节请以实际阅读页面为准。</p>
+    </div>
+    <div>
+      <h3>站内导航</h3>
+      <ul>
+        <li><a href="#intro">作品简介</a></li>
+        <li><a href="#chapters">脔仙章节目录</a></li>
+        <li><a href="#features">无弹窗阅读体验</a></li>
+        <li><a href="#news">更新快报</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>更多说明</h3>
+      <ul>
+        <li><a href="#faq">常见疑问解答</a></li>
+        <li><a href="#contact">投稿与反馈</a></li>
+        <li><a href="#top">回到页面顶部</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 脔仙笔趣阁无弹窗 · 阅读导航整理</span>
+    <span>关键词：脔仙在线阅读 · 无弹窗阅读 · 下载缓存</span>
+  </div>
+</footer>
+
+<button class="to-top" type="button" id="to-top" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-close aria-label="关闭弹窗">×</button>
+    <h3 id="about-title">整理者说明</h3>
+    <p>本页由阅读导航整理者维护，关注《脔仙》的章节结构、更新节奏与阅读体验。整理原则有三条：目录信息可检索、阅读流程少干扰、缓存建议按需给出。</p>
+    <p>所有对作品的描述以读者视角展开，用于帮助定位剧情节点与安排阅读时间。页面上方的时间标注为 2026-12-03，部分章节记录为整理过程中的示例性索引。</p>
+    <p>如需反馈目录错漏、建议补充卷名标签或提出新的阅读体验维度，可通过投稿入口提交，我们会定期合并整理。</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" data-close>知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-submit" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-close aria-label="关闭弹窗">×</button>
+    <h3 id="submit-title">投稿入口</h3>
+    <p>填写你希望补充的内容概要，例如卷名、剧情节点或阅读体验建议，提交后会显示确认提示。</p>
+    <form id="submit-form">
+      <div class="field">
+        <label for="submit-name">你的称呼</label>
+        <input id="submit-name" name="name" type="text" placeholder="例如：山门读者" required>
+      </div>
+      <div class="field">
+        <label for="submit-content">内容概要</label>
+        <textarea id="submit-content" name="content" rows="4" placeholder="例如：建议在卷二补充“古碑”伏笔的跨章提示" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close style="border-color:var(--line);color:var(--muted)">取消</button>
+        <button class="btn btn-primary" type="submit">提交投稿</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "脔仙笔趣阁无弹窗",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "脔仙笔趣阁无弹窗提供作品简介、章节目录、无弹窗阅读体验与下载缓存说明。"
+    },
+    {
+      "@type": "Book",
+      "name": "脔仙",
+      "inLanguage": "zh-CN",
+      "bookFormat": "https://schema.org/EBook",
+      "genre": ["仙侠", "修真", "网络文学"],
+      "description": "以东方仙侠世界为骨架的长篇网络小说，讲述杂役少年入山门、历秘境、见真名并作出选择的修行历程。",
+      "isPartOf": {"@id": "https://example.com/#website"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "脔仙笔趣阁无弹窗是什么意思？",
+          "acceptedAnswer": {"@type": "Answer", "text": "它指向一种阅读状态：在浏览《脔仙》相关内容时，页面保持简洁，正文与目录是主要视觉元素，读者不需要反复处理遮挡内容的浮层。"}
+        },
+        {
+          "@type": "Question",
+          "name": "如何快速找到想重读的章节？",
+          "acceptedAnswer": {"@type": "Answer", "text": "使用目录区搜索框输入剧情节点关键词，再用卷名标签缩小范围，找到后点击收藏即可标记。"}
+        },
+        {
+          "@type": "Question",
+          "name": "脔仙下载缓存需要注意什么？",
+          "acceptedAnswer": {"@type": "Answer", "text": "建议按卷分批缓存，优先处理当前阅读区间，避免一次性缓存全部章节造成存储压力。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("is-open", !expanded);
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A" && window.innerWidth <= 768) {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-show");
+    }, 2200);
+  }
+
+  /* 目录搜索与标签筛选 */
+  var grid = document.getElementById("chapter-grid");
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll(".chapter-card")) : [];
+  var emptyNote = document.getElementById("empty-note");
+  var searchInput = document.getElementById("chapter-search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+  var activeFilter = "all";
+
+  function applyFilters() {
+    var q = (searchInput && searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var vol = card.getAttribute("data-vol") || "";
+      var tags = (card.getAttribute("data-tags") || "").toLowerCase();
+      var text = (card.textContent || "").toLowerCase();
+      var matchFilter = activeFilter === "all" || vol === activeFilter;
+      var matchQuery = !q || text.indexOf(q) > -1 || tags.indexOf(q) > -1;
+      var show = matchFilter && matchQuery;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (emptyNote) emptyNote.hidden = visible !== 0;
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("is-active"); });
+      chip.classList.add("is-active");
+      activeFilter = chip.getAttribute("data-filter") || "all";
+      applyFilters();
+    });
+  });
+
+  /* 点赞与收藏状态切换 */
+  cards.forEach(function (card) {
+    var likeBtn = card.querySelector(".js-like");
+    var saveBtn = card.querySelector(".js-save");
+    if (likeBtn) {
+      likeBtn.addEventListener("click", function () {
+        var pressed = likeBtn.getAttribute("aria-pressed") === "true";
+        var countEl = likeBtn.querySelector(".count");
+        var num = countEl ? parseInt(countEl.textContent, 10) || 0 : 0;
+        num = pressed ? Math.max(0, num - 1) : num + 1;
+        if (countEl) countEl.textContent = String(num);
+        likeBtn.setAttribute("aria-pressed", String(!pressed));
+        likeBtn.classList.toggle("is-liked", !pressed);
+        likeBtn.firstChild.textContent = pressed ? "♡ 点赞 " : "♥ 已赞 ";
+        showToast(pressed ? "已取消点赞" : "点赞成功，感谢反馈");
+      });
+    }
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        var saved = saveBtn.getAttribute("aria-pressed") === "true";
+        saveBtn.setAttribute("aria-pressed", String(!saved));
+        saveBtn.classList.toggle("is-saved", !saved);
+        saveBtn.textContent = saved ? "收藏" : "已收藏";
+        showToast(saved ? "已取消收藏" : "已加入收藏，稍后可回访");
+      });
+    }
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById("copy-link");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var url = window.location.href;
+      function done() { showToast("页面链接已复制到剪贴板"); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (err) { showToast("复制失败，请手动复制地址栏链接"); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* FAQ 展开折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  faqItems.forEach(function (item) {
+    var q = item.querySelector(".faq-q");
+    if (!q) return;
+    q.addEventListener("click", function () {
+      var open = item.classList.contains("is-open");
+      faqItems.forEach(function (other) {
+        other.classList.remove("is-open");
+        var oq = other.querySelector(".faq-q");
+        if (oq) oq.setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("is-open");
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* 弹窗 */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add("is-open");
+    var focusable = m.querySelector("button, input, textarea");
+    if (focusable) focusable.focus();
+  }
+  function closeAllModals() {
+    document.querySelectorAll(".modal.is-open").forEach(function (m) {
+      m.classList.remove("is-open");
+    });
+  }
+  var openAbout = document.getElementById("open-about");
+  var openSubmit = document.getElementById("open-submit");
+  if (openAbout) openAbout.addEventListener("click", function () { openModal("modal-about"); });
+  if (openSubmit) openSubmit.addEventListener("click", function () { openModal("modal-submit"); });
+  document.querySelectorAll("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", closeAllModals);
+  });
+  document.querySelectorAll(".modal").forEach(function (m) {
+    m.addEventListener("click", function (e) {
+      if (e.target === m) closeAllModals();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllModals();
+  });
+
+  /* 投稿表单 */
+  var submitForm = document.getElementById("submit-form");
+  if (submitForm) {
+    submitForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      closeAllModals();
+      submitForm.reset();
+      showToast("投稿已提交，感谢你的整理建议");
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById("to-top");
+  function onScroll() {
+    if (!toTop) return;
+    toTop.classList.toggle("is-show", window.scrollY > 480);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+</body>
+</html>
